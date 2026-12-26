@@ -4,7 +4,7 @@ import { WhatsAppIcon } from './WhatsAppIcon';
 
 const WHATSAPP_NUMBER = '27734851573';
 
-export type Source = 'sticky' | 'gallery' | 'hero' | 'table' | 'services' | 'call' | 'form' | 'contact';
+export type Source = 'sticky' | 'gallery' | 'hero' | 'table' | 'services' | 'call' | 'form' | 'contact' | 'sketch';
 
 export const PHONE_TEL = 'tel:0734851573';
 
@@ -31,7 +31,8 @@ export function track(source: Source, event = 'book_click') {
 
 /**
  * True once the visitor has scrolled past 30% of the page, and false again
- * when the contact form or footer is on screen (they're already at the end).
+ * when the contact form or footer is on screen (they're already at the end), or a
+ * section with its own call to action.
  */
 export function useBookBarVisible() {
   const [pastThreshold, setPastThreshold] = useState(false);
@@ -63,7 +64,7 @@ export function useBookBarVisible() {
       });
       setAtEnd(visible.size > 0);
     });
-    ['contact', 'site-footer', 'table-story'].forEach((id) => {
+    ['contact', 'site-footer', 'table-story', 'sketch-cta'].forEach((id) => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     });
@@ -112,27 +113,3 @@ export const StickyBookBar: React.FC = () => {
     </div>
   );
 };
-
-/* Full-width CTA: placed straight after the gallery */
-export const GalleryCTA: React.FC = () => (
-  <section className="w-full bg-[#1a1a1a] px-6 py-16 text-center md:py-24">
-    <div className="mx-auto max-w-2xl">
-      <h2 className="text-3xl leading-tight text-white md:text-5xl">
-        Like what you see? Let's build yours.
-      </h2>
-      <p className="mt-4 text-base text-white/70 md:text-lg">
-        R550 site visit (R700 in Stellenbosch and Paarl), deducted from your final price if you proceed. We reply within 24 hours.
-      </p>
-      <a
-        href={bookUrl('gallery')}
-        target="_blank"
-        rel="noopener noreferrer"
-        onClick={() => track('gallery')}
-        className="btn-sheen btn-sheen-gold mt-8 inline-flex min-h-[54px] w-full max-w-sm items-center justify-center gap-3 rounded-sm bg-white px-8 text-xs font-bold uppercase tracking-[0.2em] text-[#1a1a1a] transition-all duration-300 hover:bg-[#f5efe3] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1a1a1a] md:w-auto"
-      >
-        <WhatsAppIcon className="h-6 w-6 shrink-0" />
-        Book on WhatsApp
-      </a>
-    </div>
-  </section>
-);

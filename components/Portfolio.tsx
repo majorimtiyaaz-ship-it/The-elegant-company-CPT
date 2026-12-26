@@ -309,7 +309,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onNavigate }) => {
     const details = `I am interested in a piece similar to the "${item.title}" from your portfolio.\n\nCategory: ${item.category}\nWood Species: ${item.woodSpecies || item.materials}\nFinish: ${item.woodFinish || item.materials}\nFinish Type: ${item.finishType || 'Standard'}\n\nAdditional requirements: `;
     skipFocusReturnRef.current = true; // the page is about to scroll to the contact form; don't pull focus back
     setSelectedItem(null);
-    onNavigate(View.HOME, 'contact', { details });
+    onNavigate(View.HOME, 'enquiry-form', { details });
   };
 
   // Horizontal glide between projects. Runs only on project changes (direction !== 0), never on open.

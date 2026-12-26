@@ -13,7 +13,8 @@ import { FAQ } from './components/FAQ';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { WhatsAppButton } from './components/WhatsAppButton';
-import { StickyBookBar, GalleryCTA } from './components/BookCTA';
+import { StickyBookBar } from './components/BookCTA';
+import { SketchCTA } from './components/SketchCTA';
 import { CustomCursor } from './components/CustomCursor';
 import { SEO } from './components/SEO';
 import { CinematicLoader } from './components/CinematicLoader';
@@ -39,7 +40,7 @@ function App() {
   });
   const handleIntroComplete = useCallback(() => setIntroDone(true), []);
   const [currentView, setCurrentView] = useState<View>(View.HOME);
-  const [contactPrefill, setContactPrefill] = useState<{ details?: string }>({});
+  const [contactPrefill, setContactPrefill] = useState<{ details?: string; service?: string }>({});
   const lenisRef = useRef<any>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
   const progressTweenRef = useRef<((value: number) => void) | null>(null);
@@ -165,7 +166,7 @@ function App() {
     };
   }, [currentView]);
 
-  const handleNavigate = (view: View, sectionId?: string, prefillData?: { details?: string }) => {
+  const handleNavigate = (view: View, sectionId?: string, prefillData?: { details?: string; service?: string }) => {
     if (prefillData) {
       setContactPrefill(prefillData);
     }
@@ -258,7 +259,7 @@ function App() {
             <div id="portfolio" className="scroll-mt-20">
               <Portfolio onNavigate={handleNavigate} />
             </div>
-            <GalleryCTA />
+            <SketchCTA onStart={(service) => handleNavigate(View.HOME, 'enquiry-form', { service })} />
             <div id="process" className="scroll-mt-20">
               <Process />
             </div>

@@ -7,7 +7,7 @@ import { whatsappUrl, track } from './BookCTA';
 import { EnquiryForm } from './EnquiryForm';
 
 interface ContactProps {
-  prefillData?: { details?: string };
+  prefillData?: { details?: string; service?: string };
 }
 
 export const Contact: React.FC<ContactProps> = ({ prefillData }) => {
@@ -99,9 +99,9 @@ export const Contact: React.FC<ContactProps> = ({ prefillData }) => {
             </RevealOnScroll>
           </div>
 
-          <div className="lg:col-span-7">
+          <div id="enquiry-form" className="lg:col-span-7">
             <RevealOnScroll className="bg-white p-7 sm:p-10 border border-stone-200 rounded-sm shadow-lg relative min-h-[500px] flex flex-col">
-              <EnquiryForm prefillDetails={prefillData?.details} />
+              <EnquiryForm prefillDetails={prefillData?.details} prefill={prefillData} />
             </RevealOnScroll>
           </div>
 
