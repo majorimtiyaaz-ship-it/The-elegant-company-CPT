@@ -110,7 +110,12 @@ const primaryBtn =
 const ghostBtn =
   'min-h-[50px] px-6 uppercase tracking-[0.18em] text-xs font-bold rounded-sm border border-stone-300 text-stone-700 hover:text-stone-900 hover:border-stone-900 transition-colors cursor-pointer disabled:opacity-60';
 
-export const EnquiryForm: React.FC<{ prefillDetails?: string; initialService?: string }> = ({ prefillDetails, initialService }) => {
+export const EnquiryForm: React.FC<{
+  prefillDetails?: string;
+  initialService?: string;
+  /** A new object with a service answers question 1 and opens the form on question 2. */
+  prefill?: { service?: string };
+}> = ({ prefillDetails, initialService, prefill }) => {
   const [answers, setAnswers] = useState<Answers>(initialService ? { service: initialService } : {});
   const [idx, setIdx] = useState(initialService ? 1 : 0);
   const [error, setError] = useState('');
@@ -143,6 +148,23 @@ export const EnquiryForm: React.FC<{ prefillDetails?: string; initialService?: s
   const begin = () => {
     if (!started.current) { started.current = true; track('form', 'form_start'); }
   };
+
+  useEffect(() => {
+    const service = prefill?.service;
+    if (!service || !PATHS[service] || sending.current) return;
+    // Same service and already past question 1: leave their progress alone.
+    if (phase !== 'done' && answers.service === service && idx > 0) return;
+    begin();
+    // Keep what is true for any project; drop answers that belong to another service's questions.
+    setAnswers(({ name, phone, email, area, notes, stage }) => {
+      const kept: Answers = { service };
+      for (const [k, v] of Object.entries({ name, phone, email, area, notes, stage })) if (v) kept[k] = v;
+      return kept;
+    });
+    setPhase('form');
+    setError('');
+    setIdx(1);
+  }, [prefill]);
 
   const labelOf = (s: Step, v: string) => s.options?.find((o) => (o.value ?? o.label) === v)?.label ?? v;
 
