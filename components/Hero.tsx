@@ -229,7 +229,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate, introReady = true }) => 
             <button
               id="header-cta-button"
               ref={headerCtaRef}
-              onClick={() => handleNavClick('contact')}
+              onClick={() => handleNavClick('enquiry-form')}
               className="btn-sheen hidden sm:inline-flex items-center gap-1.5 px-5 py-2.5 bg-[#c5a059] text-white hover:bg-[#b48f48] text-[12px] font-sans font-bold uppercase tracking-[0.16em] rounded-sm transition-all duration-300 active:scale-[0.98] shadow-sm cursor-pointer"
             >
               <span>Start a Project</span>
@@ -289,7 +289,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate, introReady = true }) => 
             </button>
             <div className="pt-3">
               <button
-                onClick={() => handleNavClick('contact')}
+                onClick={() => handleNavClick('enquiry-form')}
                 className="w-full py-3.5 bg-[#c5a059] text-white hover:bg-[#b48f48] text-xs font-bold uppercase tracking-[0.18em] rounded-sm transition-all text-center flex items-center justify-center gap-2"
               >
                 <span>Start a Project</span>
@@ -374,7 +374,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate, introReady = true }) => 
                 <button
                   id="hero-primary-cta"
                   ref={primaryCtaRef}
-                  onClick={() => onNavigate(View.HOME, 'contact')}
+                  onClick={() => onNavigate(View.HOME, 'enquiry-form')}
                   className="btn-sheen h-[48px] px-8 bg-[#c5a059] text-white font-sans font-semibold text-[12px] sm:text-[13px] tracking-[0.18em] uppercase rounded-sm hover:bg-[#b48f48] active:scale-[0.98] transition-all duration-300 cursor-pointer flex items-center justify-center gap-2"
                 >
                   <span>Get a quote</span>
