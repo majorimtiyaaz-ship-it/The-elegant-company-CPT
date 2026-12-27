@@ -4,7 +4,6 @@ import { Hero } from './components/Hero';
 import { StatsCounter } from './components/StatsCounter';
 import { Awards } from './components/Awards';
 import { Services } from './components/Services';
-import { TableStory } from './components/TableStory';
 import { RestoreStory } from './components/RestoreStory';
 import { Portfolio } from './components/Portfolio';
 import { Process } from './components/Process';
@@ -263,7 +262,6 @@ function App() {
             <div id="process" className="scroll-mt-20">
               <Process />
             </div>
-            <TableStory />
             <div id="testimonials" className="scroll-mt-20">
               <Testimonials />
             </div>
