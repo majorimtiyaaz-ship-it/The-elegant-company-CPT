@@ -4,7 +4,7 @@ import { WhatsAppIcon } from './WhatsAppIcon';
 
 const WHATSAPP_NUMBER = '27734851573';
 
-export type Source = 'sticky' | 'gallery' | 'hero' | 'table' | 'services' | 'call' | 'form' | 'contact' | 'sketch';
+export type Source = 'sticky' | 'gallery' | 'hero' | 'table' | 'services' | 'call' | 'form' | 'contact' | 'sketch' | 'restore';
 
 export const PHONE_TEL = 'tel:0734851573';
 
@@ -64,7 +64,7 @@ export function useBookBarVisible() {
       });
       setAtEnd(visible.size > 0);
     });
-    ['contact', 'site-footer', 'table-story', 'sketch-cta'].forEach((id) => {
+    ['contact', 'site-footer', 'table-story', 'sketch-cta', 'restore-story'].forEach((id) => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     });

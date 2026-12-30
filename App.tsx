@@ -4,8 +4,7 @@ import { Hero } from './components/Hero';
 import { StatsCounter } from './components/StatsCounter';
 import { Awards } from './components/Awards';
 import { Services } from './components/Services';
-import { TableStory } from './components/TableStory';
-import { WoodPanel } from './components/WoodPanel';
+import { RestoreStory } from './components/RestoreStory';
 import { Portfolio } from './components/Portfolio';
 import { Process } from './components/Process';
 import { Testimonials } from './components/Testimonials';
@@ -255,7 +254,7 @@ function App() {
             <Services />
             <StatsCounter />
             <Awards />
-            <WoodPanel />
+            <RestoreStory onStart={() => handleNavigate(View.HOME, 'enquiry-form', { service: 'restoration' })} />
             <div id="portfolio" className="scroll-mt-20">
               <Portfolio onNavigate={handleNavigate} />
             </div>
@@ -263,7 +262,6 @@ function App() {
             <div id="process" className="scroll-mt-20">
               <Process />
             </div>
-            <TableStory />
             <div id="testimonials" className="scroll-mt-20">
               <Testimonials />
             </div>
